@@ -20,7 +20,7 @@ namespace Filmek.Model
             Nev = nev;
             Email = email;
         }
-
+        public Vasarlo() { }
 
 
         public override void FilmInfo() {
