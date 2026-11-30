@@ -3,12 +3,13 @@ using Filmek.Model;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 namespace Filmek
 {
     internal class Program
     {
-        private static readonly List<Filmek2> filmek = new List<Filmek2>();
+        private static readonly List<Film> filmek = new List<Film>();
         private static readonly List<Terem> termek = new List<Terem>();
         private static readonly List<Vasarlo> vasarlok = new List<Vasarlo>();
         private static readonly List<Jegy> jegyek = new List<Jegy>();
@@ -21,7 +22,7 @@ namespace Filmek
                 Console.Clear();
                 Console.WriteLine("MOZI KEZELŐRENDSZER");
                 Console.WriteLine("1 - Új film felvétele");
-                Console.WriteLine("2 - Filmek listázása");
+                Console.WriteLine("2 - Filmek listázása, és mentése");
                 Console.WriteLine("3 - Film keresése");
                 Console.WriteLine("4 - Új terem felvétele");
                 Console.WriteLine("5 - Termek listázása");
@@ -53,7 +54,7 @@ namespace Filmek
             int hossz = SzamBekérése("Hossz percben: ", 1);
             int korhatar = SzamBekérése("Korhatár: ", 0);
             string mufaj = SzovegBekérése("Műfaj: ");
-            Filmek2 item = new Filmek2(cim, hossz, korhatar, mufaj);
+            Film item = new Film(cim, hossz, korhatar, mufaj);
             filmek.Add(item);
             Uzenet("A film sikeresen hozzáadva.");
         }
@@ -72,12 +73,30 @@ namespace Filmek
                 filmek[i].FilmInfo();
             }
             Szünet();
+
+            string fajlNev = "filmek.txt";
+
+            try
+            {
+                using (StreamWriter sw = new StreamWriter(fajlNev))
+                {
+                    foreach (var film in filmek)
+                    {
+                        sw.WriteLine(film.ToString());
+                    }
+                }
+                Console.WriteLine();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Hiba" + ex.Message);
+            }
         }
         private static void FilmKeresese()
         {
             Console.Clear();
             string keresett = SzovegBekérése("Keresett cím vagy műfaj: ");
-            List<Filmek2> talalatok = filmek.Where(f =>
+            List<Film> talalatok = filmek.Where(f =>
                 f.Cim.IndexOf(keresett, StringComparison.CurrentCultureIgnoreCase) >= 0 ||
                 f.Mufaj.IndexOf(keresett, StringComparison.CurrentCultureIgnoreCase) >= 0).ToList();
             if (!talalatok.Any())

@@ -21,10 +21,10 @@ namespace Filmek.Model
 
         public Film(string cim, int hossz, int korhatar, string mufaj)
         {
-            this.Cim = cim;
-            this.Hossz = hossz;
-            this.Korhatar = korhatar;
-            this.Mufaj = mufaj;
+            Cim = cim;
+            Hossz = hossz;
+            Korhatar = korhatar;
+            Mufaj = mufaj;
         }
  
 

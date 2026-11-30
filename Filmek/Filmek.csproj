@@ -44,7 +44,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Model\Film.cs" />
-    <Compile Include="Model\Filmek2.cs" />
     <Compile Include="Model\Fizetes.cs" />
     <Compile Include="Model\Jegy.cs" />
     <Compile Include="Model\Mozi.cs" />
