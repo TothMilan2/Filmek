@@ -8,7 +8,7 @@ namespace Filmek
 {
     internal class Program
     {
-        private static readonly List<Film> filmek = new List<Film>();
+        private static readonly List<Filmek2> filmek = new List<Filmek2>();
         private static readonly List<Terem> termek = new List<Terem>();
         private static readonly List<Vasarlo> vasarlok = new List<Vasarlo>();
         private static readonly List<Jegy> jegyek = new List<Jegy>();
@@ -53,8 +53,8 @@ namespace Filmek
             int hossz = SzamBekérése("Hossz percben: ", 1);
             int korhatar = SzamBekérése("Korhatár: ", 0);
             string mufaj = SzovegBekérése("Műfaj: ");
-            //Film item = new Film(cim, hossz, korhatar, mufaj);
-            //filmek.Add(item);
+            Filmek2 item = new Filmek2(cim, hossz, korhatar, mufaj);
+            filmek.Add(item);
             Uzenet("A film sikeresen hozzáadva.");
         }
         private static void FilmekListazasa()
@@ -77,7 +77,7 @@ namespace Filmek
         {
             Console.Clear();
             string keresett = SzovegBekérése("Keresett cím vagy műfaj: ");
-            List<Film> talalatok = filmek.Where(f =>
+            List<Filmek2> talalatok = filmek.Where(f =>
                 f.Cim.IndexOf(keresett, StringComparison.CurrentCultureIgnoreCase) >= 0 ||
                 f.Mufaj.IndexOf(keresett, StringComparison.CurrentCultureIgnoreCase) >= 0).ToList();
             if (!talalatok.Any())
