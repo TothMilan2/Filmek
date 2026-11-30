@@ -194,12 +194,12 @@ namespace Filmek
             {
                 Console.Write(kerdes);
                 eredmeny = Console.ReadLine();
-                if (string.IsNullOrWhiteSpace(eredmeny))
+                if (eredmeny == "")
                 {
                     Console.WriteLine("Az érték nem lehet üres.");
                 }
-            } while (string.IsNullOrWhiteSpace(eredmeny));
-            return eredmeny.Trim();
+            } while (eredmeny=="");
+            return eredmeny;
         }
         private static int SzamBekérése(string kerdes, int minimum, int maximum = int.MaxValue)
         {
