@@ -25,8 +25,7 @@ namespace Filmek.Model
 
         public override void FilmInfo() {
 
-            Console.WriteLine("helo");
-        
+            Console.WriteLine(Cim + " | " + Hossz + " perc | " + Korhatar + "+ | " + Mufaj);
         }
     }
 }

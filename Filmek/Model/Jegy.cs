@@ -26,7 +26,7 @@ namespace Filmek.Model
 
         public override void FilmInfo()
         {
-            Console.WriteLine("jegy");
+            Console.WriteLine(Cim + " | " + Hossz + " perc | " + Korhatar + "+ | " + Mufaj);
         }
     }
 }
